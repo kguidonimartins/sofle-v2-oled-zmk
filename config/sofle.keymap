@@ -55,6 +55,7 @@ ZMK_HOLD_TAP(hmr,
 #define NAV_L   3
 #define OUT_L   4
 #define FUN_L   5
+#define ACC_L   6
 #define MY_COPY LC(INSERT)
 #define MY_PASTE LS(INSERT)
 
@@ -97,6 +98,29 @@ ZMK_HOLD_TAP(hmr,
 #define TAB_CY &kp LG(TILDE)
 
 / {
+    combos {
+        compatible = "zmk,combos";
+
+        // thumbs: LH2=ESC LH1=TAB LH0=RET | RH0=SPACE RH1=BSPC RH2=DEL
+        combo_minus {
+            timeout-ms = <60>;
+            bindings = <&kp MINUS>;
+            key-positions = <LH1 RH1>;
+        };
+
+        combo_underscore {
+            timeout-ms = <60>;
+            bindings = <&kp UNDER>;
+            key-positions = <LH0 RH0>;
+        };
+
+        combo_equal {
+            timeout-ms = <60>;
+            bindings = <&kp EQUAL>;
+            key-positions = <LH2 RH2>;
+        };
+    };
+
     macros {
         tmux_list: tmux_list {
             label = "tmux_list";
@@ -332,6 +356,142 @@ ZMK_HOLD_TAP(hmr,
                 <&macro_release>,
                 <&kp N0>;
         };
+
+        // Acentos pt-BR (macOS dead keys via Option/LALT)
+        // agudo: Option+e, <letra> | grave: Option+`, <letra>
+        // circunflexo: Option+i, <letra> | til: Option+n, <letra>
+        // cedilha: Option+c
+        macro_a_acute: macro_a_acute {
+            label = "macro_a_acute";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings
+                = <&macro_press &kp LALT>
+                , <&macro_tap &kp E>
+                , <&macro_release &kp LALT>
+                , <&macro_tap &kp A>
+                ;
+        };
+        macro_a_grave: macro_a_grave {
+            label = "macro_a_grave";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings
+                = <&macro_press &kp LALT>
+                , <&macro_tap &kp GRAVE>
+                , <&macro_release &kp LALT>
+                , <&macro_tap &kp A>
+                ;
+        };
+        macro_a_circ: macro_a_circ {
+            label = "macro_a_circ";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings
+                = <&macro_press &kp LALT>
+                , <&macro_tap &kp I>
+                , <&macro_release &kp LALT>
+                , <&macro_tap &kp A>
+                ;
+        };
+        macro_a_tilde: macro_a_tilde {
+            label = "macro_a_tilde";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings
+                = <&macro_press &kp LALT>
+                , <&macro_tap &kp N>
+                , <&macro_release &kp LALT>
+                , <&macro_tap &kp A>
+                ;
+        };
+        macro_c_ced: macro_c_ced {
+            label = "macro_c_ced";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings
+                = <&macro_press &kp LALT>
+                , <&macro_tap &kp C>
+                , <&macro_release &kp LALT>
+                ;
+        };
+        macro_e_acute: macro_e_acute {
+            label = "macro_e_acute";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings
+                = <&macro_press &kp LALT>
+                , <&macro_tap &kp E>
+                , <&macro_release &kp LALT>
+                , <&macro_tap &kp E>
+                ;
+        };
+        macro_e_circ: macro_e_circ {
+            label = "macro_e_circ";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings
+                = <&macro_press &kp LALT>
+                , <&macro_tap &kp I>
+                , <&macro_release &kp LALT>
+                , <&macro_tap &kp E>
+                ;
+        };
+        macro_i_acute: macro_i_acute {
+            label = "macro_i_acute";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings
+                = <&macro_press &kp LALT>
+                , <&macro_tap &kp E>
+                , <&macro_release &kp LALT>
+                , <&macro_tap &kp I>
+                ;
+        };
+        macro_o_acute: macro_o_acute {
+            label = "macro_o_acute";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings
+                = <&macro_press &kp LALT>
+                , <&macro_tap &kp E>
+                , <&macro_release &kp LALT>
+                , <&macro_tap &kp O>
+                ;
+        };
+        macro_o_circ: macro_o_circ {
+            label = "macro_o_circ";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings
+                = <&macro_press &kp LALT>
+                , <&macro_tap &kp I>
+                , <&macro_release &kp LALT>
+                , <&macro_tap &kp O>
+                ;
+        };
+        macro_o_tilde: macro_o_tilde {
+            label = "macro_o_tilde";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings
+                = <&macro_press &kp LALT>
+                , <&macro_tap &kp N>
+                , <&macro_release &kp LALT>
+                , <&macro_tap &kp O>
+                ;
+        };
+        macro_u_acute: macro_u_acute {
+            label = "macro_u_acute";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings
+                = <&macro_press &kp LALT>
+                , <&macro_tap &kp E>
+                , <&macro_release &kp LALT>
+                , <&macro_tap &kp U>
+                ;
+        };
     };
 
     behaviors {
@@ -356,8 +516,8 @@ ZMK_HOLD_TAP(hmr,
 &kp ESCAPE               &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp NUMBER_4    &kp NUMBER_5                              &kp NUMBER_6  &kp NUMBER_7  &kp NUMBER_8  &kp NUMBER_9  &kp NUMBER_0     &none
 &kp TAB                  &kp Q         &kp W         &kp E         &kp R           &kp T                                     &kp Y         &kp U         &kp I         &kp O         &kp P            &kp BACKSPACE
 &mt LEFT_CONTROL ESCAPE  &hml LGUI A   &hml LALT S   &hml LSHFT D  &hml LCTRL F    &kp G                                     &kp H         &hmr RCTRL J  &hmr RSHFT K  &hmr RALT L   &hmr RGUI COLON  &kp APOSTROPHE
-&kp LEFT_SHIFT           &kp Z         &lt 5 X       &kp C         &kp V           &kp B          &kp C_MUTE    &none        &kp N         &kp M         &kp COMMA     &kp DOT       &kp SLASH        &kp RIGHT_SHIFT
-                                       &none         &none         &bhm LSHFT ESC  &bhm LCMD TAB  &lt 3 RET     &lt 2 SPACE  &lt 1 BSPC    &lt 4 DEL     &none         &none
+&kp LEFT_SHIFT           &lt ACC_L Z   &lt OUT_L X   &kp C         &kp V           &kp B          &kp C_MUTE    &none        &kp N         &kp M         &kp COMMA     &kp DOT       &lt ACC_L SLASH  &kp RIGHT_SHIFT
+                                       &none         &none         &bhm LSHFT ESC  &bhm LCMD TAB  &lt NAV_L RET &lt SYM_L SPACE &lt NUM_L BSPC &lt FUN_L DEL &none     &none
             >;
 
             sensor-bindings =
@@ -391,14 +551,14 @@ ZMK_HOLD_TAP(hmr,
 &none  &kp LG(TILDE)    &none  &none  &none  &none                  &kp GRAVE  &kp TILDE      &kp APOSTROPHE   &kp CARET      &kp SEMI           &none
 &none  &kp LG(TAB)      &none  &none  &none  &none                  &kp LEFT    &kp DOWN  &kp UP  &kp RIGHT  &kp DOUBLE_QUOTES  &none
 &none  &kp LG(LS(TAB))  &none  &none  &none  &none  &none    &none  &tmux_list  &caps_word     &none   &none      &kp SINGLE_QUOTE   &none
-                        &none  &none  &none  &none  &none    &none  &none       &none     &none   &none
+                        &none  &none  &none  &none  &none    &none  &kp BSPC    &none     &none   &none
             >;
         };
 
         fun_layer {
             bindings = <
 &trans  &trans         &trans         &trans         &trans         &trans                                       &trans         &trans         &trans             &trans              &trans                 &trans
-&trans  &kp LG(Q)      &kp LC(LG(W))  &kp LC(LG(E))  &kp LG(LC(R))  &kp LG(LC(T))                                &kp LC(LG(Y))  &kp LC(LG(U))  &kp LC(LG(I))      &kp LC(LG(O))       &kp LC(LG(P))          &trans
+&trans  &kp LG(LC(Q))  &kp LC(LG(W))  &kp LC(LG(E))  &kp LG(LC(R))  &kp LG(LC(T))                                &kp LC(LG(Y))  &kp LC(LG(U))  &kp LC(LG(I))      &kp LC(LG(O))       &kp LC(LG(P))          &trans
 &trans  &kp LC(LG(A))  &kp LC(LG(S))  &kp LG(LC(D))  &kp LC(LG(F))  &kp LG(LC(G))                                &kp LC(LG(H))  &kp LG(LC(J))  &kp LC(LG(K))      &kp LC(LG(L))       &kp LC(LG(SEMICOLON))  &trans
 &trans  &kp LG(LC(Z))  &kp LC(LG(X))  &kp LC(LG(C))  &kp LC(LG(V))  &kp LC(LG(B))  &trans                &trans  &kp LC(LG(N))  &kp LG(LC(M))  &kp LC(LG(COMMA))  &kp LG(LC(PERIOD))  &kp LG(LC(SLASH))      &trans
                        &trans         &trans         &trans         &trans         &kp LC(LG(RETURN))    &trans  &kp BACKSPACE  &trans         &trans             &trans
@@ -408,10 +568,21 @@ ZMK_HOLD_TAP(hmr,
         outro_layer {
             bindings = <
 &trans  &trans  &trans  &trans  &trans  &trans                    &trans                &trans             &trans            &trans                &trans                     &trans
-&trans  &trans  &trans  &trans  &trans  &trans                    &trans                &kp C_PREV         &kp C_PLAY_PAUSE  &kp C_NEXT            &macro_print_area_default  &trans
-&trans  &trans  &trans  &trans  &trans  &trans                    &kp C_BRIGHTNESS_DEC  &kp C_VOLUME_DOWN  &kp C_VOLUME_UP   &kp C_BRIGHTNESS_INC  &trans                     &trans
-&trans  &trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans                &trans             &macro_zoomin     &macro_zoomout        &macro_zoomreset           &trans
-                &trans  &trans  &trans  &trans  &trans    &trans  &trans                &trans             &trans            &trans
+&trans  &none   &none   &none   &none   &none                     &none                 &kp C_PREV         &kp C_PLAY_PAUSE  &kp C_NEXT            &macro_print_area_default  &trans
+&trans  &none   &none   &none   &none   &none                     &kp C_BRIGHTNESS_DEC  &kp C_VOLUME_DOWN  &kp C_VOLUME_UP   &kp C_BRIGHTNESS_INC  &none                      &trans
+&trans  &none   &none   &none   &none   &none   &trans    &trans  &none                 &none              &macro_zoomin     &macro_zoomout        &macro_zoomreset           &trans
+                &trans  &none   &none   &none   &none     &none   &none                 &none              &trans            &trans
+            >;
+        };
+
+        // Acentos pt-BR
+        acc_layer {
+            bindings = <
+&trans  &trans          &trans          &trans          &trans          &trans                    &trans          &trans          &trans          &trans          &trans          &trans
+&trans  &macro_a_grave  &macro_a_circ   &macro_e_acute  &macro_e_circ   &none                     &none           &macro_u_acute  &macro_i_acute  &macro_o_acute  &macro_o_circ   &trans
+&trans  &macro_a_acute  &macro_a_tilde  &none           &none           &none                     &macro_o_tilde  &none           &none           &none           &none           &trans
+&trans  &none           &none           &macro_c_ced    &none           &none   &trans    &trans  &none           &none           &none           &none           &none           &trans
+                        &trans          &trans          &trans          &trans  &trans    &trans  &trans          &trans          &trans          &trans
             >;
         };
     };
