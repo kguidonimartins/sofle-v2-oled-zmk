@@ -53,8 +53,8 @@ ZMK_HOLD_TAP(hmr,
 #define NUM_L   1
 #define SYM_L   2
 #define NAV_L   3
-#define OUT_L   4
-#define FUN_L   5
+#define FUN_L   4   // fun_layer is the 5th layer here (temper has it after outro)
+#define OUT_L   5
 #define ACC_L   6
 #define MY_COPY LC(INSERT)
 #define MY_PASTE LS(INSERT)
